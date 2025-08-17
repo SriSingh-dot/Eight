@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HopBun — Complete Rabbit Care Guide</title>
+<link rel="icon" href="data:,">
+<style>
+  /* -------------------------
+     Theme: cream + light pink
+     Single-file HopBun site
+     ------------------------- */
+  :root{
+    --bg-1: #fffdf2;
+    --bg-2: #ffecf2;
+    --card: #ffffff;
+    --muted: #8b6d77;
+    --accent: #ff9db3;
+    --accent-2: #ffd6e0;
+    --accent-3: #f9c3d1;
+    --radius: 14px;
+    --glass: rgba(255,255,255,0.8);
+    --text: #3b2d31;
+    --shadow: 0 10px 30px rgba(59,45,49,0.08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:var(--text)}
+  body{
+    background: linear-gradient(135deg,var(--bg-1), var(--bg-2));
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    scroll-behavior:smooth;
+  }
+
+  /* layout */
+  .wrap{max-width:1200px;margin:24px auto;padding:20px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px;border-radius:18px;background:linear-gradient(90deg,#fff7f9,#fff2f6);box-shadow:var(--shadow)}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{
+    width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;
+    box-shadow:0 10px 30px rgba(255,157,179,0.12);
+  }
+  h1{font-size:26px;margin:0}
+  .tag{color:var(--muted);font-size:13px}
+
+  nav{display:flex;gap:8px;align-items:center}
+  .nav-btn{background:transparent;border:0;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer;color:var(--text)}
+  .nav-btn:hover{background:var(--accent-2);transform:translateY(-2px)}
+  .cta{background:linear-gradient(90deg,var(--accent),var(--accent-3));padding:10px 14px;border-radius:12px;color:white;border:0;cursor:pointer;font-weight:800;box-shadow:0 8px 26px rgba(255,157,179,0.15)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center;margin-top:22px}
+  @media(max-width:980px){.hero{grid-template-columns:1fr}}
+  .hero-card{background:var(--card);padding:22px;border-radius:16px;box-shadow:var(--shadow)}
+  .hero h2{font-size:34px;margin:0 0 8px}
+  .hero p{color:var(--muted);margin:0 0 14px}
+
+  .hero-cta{display:flex;gap:12px;margin-top:12px}
+  .pill{background:linear-gradient(90deg,#fff,#fff);padding:8px 10px;border-radius:999px;font-weight:700;color:var(--muted);border:1px solid rgba(0,0,0,0.03)}
+
+  /* grid sections */
+  section{margin-top:22px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+
+  .breed-card{
+    background:linear-gradient(180deg,#fff,#fffefc);
+    border-radius:14px;padding:14px;border:1px solid rgba(59,45,49,0.04);box-shadow:0 6px 20px rgba(59,45,49,0.04);
+    transition:transform .28s ease, box-shadow .28s ease;
+  }
+  .breed-card:hover{transform:translateY(-10px);box-shadow:0 18px 36px rgba(59,45,49,0.08)}
+  .breed-emoji{font-size:34px}
+  .breed-name{font-weight:800;margin-top:8px;margin-bottom:6px}
+  .breed-meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+  .breed-desc{font-size:14px;color:#4a3a3f;line-height:1.4}
+
+  /* info boxes */
+  .info-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:900px){.info-row{grid-template-columns:1fr}}
+  .info{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(59,45,49,0.03);box-shadow:var(--shadow)}
+  .info h3{margin:0 0 8px}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* diet table */
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+  th,td{padding:10px;border-bottom:1px solid rgba(59,45,49,0.03);text-align:left}
+  th{background:linear-gradient(90deg,#fff7f8,#fff2f6);font-weight:800}
+  .safe{color:green;font-weight:700}
+  .bad{color:#b33;font-weight:800}
+
+  /* toys & health list */
+  .list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+
+  /* FAQ accordion */
+  .faq{margin-top:10px}
+  .faq-item{background:var(--card);border-radius:10px;padding:12px;border:1px solid rgba(59,45,49,0.03);cursor:pointer;margin-bottom:10px}
+  .faq-item h4{margin:0;display:flex;justify-content:space-between;align-items:center}
+  .faq-body{display:none;padding-top:8px;color:var(--muted);font-size:14px}
+
+  /* quiz */
+  .quiz-card{background:linear-gradient(180deg,#fff,#fffefc);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+  .question{margin-bottom:12px}
+  .options{display:grid;gap:8px;margin-top:8px}
+  .opt{background:#fff;border:1px solid rgba(59,45,49,0.06);padding:10px;border-radius:10px;cursor:pointer}
+  .opt.selected{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#3b2d31;font-weight:800}
+  .score{font-size:18px;font-weight:800;margin-top:12px}
+
+  /* footer & bunny (modified) */
+  footer{margin-top:32px;padding:18px;text-align:center;color:var(--muted)}
+  /* ***** NEW: cute bottom-right bunny ***** */
+  .bunny-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1200;
+    pointer-events: auto; /* allow hover/click if desired */
+  }
+  .bunny {
+    width: 84px;
+    height: 84px;
+    border-radius: 18px;
+    background: linear-gradient(180deg,#fff,#fff7f8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    box-shadow: 0 12px 40px rgba(59,45,49,0.08);
+    transition: transform .22s cubic-bezier(.2,.9,.3,1), box-shadow .22s;
+    cursor: pointer;
+    user-select: none;
+  }
+  /* gentle bounce + subtle squash/stretch to make it adorable */
+  @keyframes bunny-hop {
+    0% { transform: translateY(0) scale(1); }
+    28% { transform: translateY(-28px) scale(1.08); }
+    45% { transform: translateY(0) scale(0.98,1.02); }
+    70% { transform: translateY(-16px) scale(1.04); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  .bunny.auto-hop { animation: bunny-hop 1.2s infinite ease-in-out; }
+  .bunny.big-jump { transform: translateY(-200px) scale(1.18); box-shadow: 0 30px 60px rgba(59,45,49,0.16); }
+  .bunny:hover { transform: translateY(-14px) scale(1.04); box-shadow:0 22px 48px rgba(59,45,49,0.12); }
+
+  /* small responsive tweaks */
+  @media(max-width:640px){
+    .hero{grid-template-columns:1fr}
+    .logo{width:56px;height:56px}
+    .brand h1{font-size:18px}
+    .bunny { width:68px; height:68px; font-size:36px; border-radius:14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo">🐰</div>
+        <div>
+          <h1>HopBun</h1>
+          <div class="tag">Complete guide to rabbit breeds, care & enrichment</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="nav-btn" onclick="document.getElementById('breeds').scrollIntoView({behavior:'smooth'})">Breeds</button>
+        <button class="nav-btn" onclick="document.getElementById('care').scrollIntoView({behavior:'smooth'})">Care</button>
+        <button class="nav-btn" onclick="document.getElementById('diet').scrollIntoView({behavior:'smooth'})">Diet</button>
+        <button class="nav-btn" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Quiz</button>
+        <button class="cta" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Take Quiz</button>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero" id="top">
+      <div class="hero-card">
+        <h2>Because every bunny deserves love 🐇</h2>
+        <p class="small">HopBun helps you choose the right rabbit breed and teaches the essentials of care, feeding, enrichment and safety. Scroll down to explore breeds, diet charts, toys, health tips and a fun quiz to test your rabbit knowledge.</p>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+          <div class="pill">Beginner-friendly</div>
+          <div class="pill">Family-safe breeds</div>
+          <div class="pill">Diet & Health</div>
+        </div>
+        <div style="margin-top:14px">
+          <button class="cta" onclick="document.getElementById('breeds').scrollIntoView({behavior:'smooth'})">Explore Breeds</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3 style="margin:0 0 8px">Quick Stats</h3>
+        <div style="display:flex;gap:10px;flex-direction:column">
+          <div class="info"><strong>20+</strong> rabbit breeds covered</div>
+          <div class="info"><strong>10-question</strong> interactive quiz</div>
+          <div class="info"><strong>Care charts</strong> & DIY toys</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breeds Gallery -->
+    <section id="breeds">
+      <h2>🐾 Breeds Gallery — Specialties & Sizes</h2>
+      <div class="cards">
+        <!-- Breed cards -->
+        <div class="breed-card">
+          <div class="breed-emoji">🐰</div>
+          <div class="breed-name">Holland Lop</div>
+          <div class="breed-meta">Size: Small • Lifespan: 7–10 yrs</div>
+          <div class="breed-desc">Floppy ears, affectionate, cuddly and great for first-time owners.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🐇</div>
+          <div class="breed-name">Mini Lop</div>
+          <div class="breed-meta">Size: Small-Med • Lifespan: 7–11 yrs</div>
+          <div class="breed-desc">Outgoing and playful — suits families who handle rabbits gently.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🧸</div>
+          <div class="breed-name">Netherland Dwarf</div>
+          <div class="breed-meta">Size: Tiny • Lifespan: 8–12 yrs</div>
+          <div class="breed-desc">Tiny, lively and toy-like — bonds closely but may be shy at first.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🧵</div>
+          <div class="breed-name">Mini Rex</div>
+          <div class="breed-meta">Size: Small • Lifespan: 5–8 yrs</div>
+          <div class="breed-desc">Velvety fur, calm temperament; loves petting and laps.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">⚪</div>
+          <div class="breed-name">Dutch Rabbit</div>
+          <div class="breed-meta">Size: Small-Med • Lifespan: 5–10 yrs</div>
+          <div class="breed-desc">Two-toned markings and intelligent — easy to train.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🦁</div>
+          <div class="breed-name">Lionhead</div>
+          <div class="breed-meta">Size: Small • Lifespan: 7–10 yrs</div>
+          <div class="breed-desc">Fluffy mane; playful and affectionate with regular grooming needs.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🏔️</div>
+          <div class="breed-name">Himalayan</div>
+          <div class="breed-meta">Size: Small-Med • Lifespan: 6–9 yrs</div>
+          <div class="breed-desc">Gentle lap rabbits with striking white coats and dark points.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🦙</div>
+          <div class="breed-name">Flemish Giant</div>
+          <div class="breed-meta">Size: Large • Lifespan: 5–8 yrs</div>
+          <div class="breed-desc">Gentle giants — require space but very loving and calm.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🐑</div>
+          <div class="breed-name">Jersey Wooly</div>
+          <div class="breed-meta">Size: Small • Lifespan: 7–10 yrs</div>
+          <div class="breed-desc">Woolly coat, sweet and relatively low grooming compared to larger wool breeds.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🎯</div>
+          <div class="breed-name">Polish Rabbit</div>
+          <div class="breed-meta">Size: Tiny • Lifespan: 5–8 yrs</div>
+          <div class="breed-desc">Compact and energetic — good for apartment living with proper enrichment.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🎭</div>
+          <div class="breed-name">Harlequin</div>
+          <div class="breed-meta">Size: Med • Lifespan: 5–8 yrs</div>
+          <div class="breed-desc">Distinct markings; playful and intelligent, loves learning tricks.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🌾</div>
+          <div class="breed-name">Rex</div>
+          <div class="breed-meta">Size: Med • Lifespan: 5–8 yrs</div>
+          <div class="breed-desc">Plush velvety fur, calm and affectionate — great companion pet.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🧸</div>
+          <div class="breed-name">American Fuzzy Lop</div>
+          <div class="breed-meta">Size: Small • Lifespan: 7–10 yrs</div>
+          <div class="breed-desc">Fluffy lop-eared bunnies — playful and very affectionate.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🟤</div>
+          <div class="breed-name">Havana</div>
+          <div class="breed-meta">Size: Medium • Lifespan: 5–8 yrs</div>
+          <div class="breed-desc">Soft mink-like fur; calm and bonds well with quiet homes.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🦎</div>
+          <div class="breed-name">Standard Chinchilla</div>
+          <div class="breed-meta">Size: Med • Lifespan: 5–10 yrs</div>
+          <div class="breed-desc">Beautiful coat and docile nature — enjoys petting and calm handling.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🎀</div>
+          <div class="breed-name">Californian</div>
+          <div class="breed-meta">Size: Med-Large • Lifespan: 5–8 yrs</div>
+          <div class="breed-desc">White coat with dark points — gentle but sometimes shy initially.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">📯</div>
+          <div class="breed-name">English Lop</div>
+          <div class="breed-meta">Size: Large • Lifespan: 5–8 yrs</div>
+          <div class="breed-desc">Remarkably long ears; calm, mellow and low maintenance grooming.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">⚪</div>
+          <div class="breed-name">New Zealand White</div>
+          <div class="breed-meta">Size: Med-Large • Lifespan: 5–9 yrs</div>
+          <div class="breed-desc">Friendly, placid and easy to care for; common as pets and working rabbits.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">✨</div>
+          <div class="breed-name">Mini Satin</div>
+          <div class="breed-meta">Size: Small • Lifespan: 6–9 yrs</div>
+          <div class="breed-desc">Soft shiny coat; calm and gentle, less active than others.</div>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-emoji">🏡</div>
+          <div class="breed-name">Sussex</div>
+          <div class="breed-meta">Size: Medium • Lifespan: 5–8 yrs</div>
+          <div class="breed-desc">Friendly, intelligent and trainable — loves toys and games.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Care & Handling -->
+    <section id="care">
+      <h2>🏡 Care & Handling Essentials</h2>
+      <div class="info-row">
+        <div class="info">
+          <h3>Housing</h3>
+          <p class="small">Rabbits need a safe indoor home or large outdoor hutch with shelter. Minimum space matters: allow room to hop, stretch, and stand on hind legs.</p>
+          <ul>
+            <li>Large exercise area (daily)</li>
+            <li>Hideaway box + soft bedding</li>
+            <li>Secure, chewed-proof enclosure</li>
+          </ul>
+        </div>
+
+        <div class="info">
+          <h3>Grooming & Hygiene</h3>
+          <p class="small">Brush regularly (especially wool breeds); trim nails and check teeth. No baths unless vet advises.</p>
+          <ul>
+            <li>Weekly grooming (more for wool types)</li>
+            <li>Check ears and teeth monthly</li>
+            <li>Provide hay for dental wear</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="info-row">
+        <div class="info">
+          <h3>Handling — What NOT to do</h3>
+          <div class="small">Never pick up or restrain a rabbit in ways that harm their spine—these are dangerous:</div>
+          <ul>
+            <li>Do NOT pick up by the ears.</li>
+            <li>Do NOT let them dangle unsupported.</li>
+            <li>Do NOT squeeze tightly or hold too high.</li>
+          </ul>
+          <p class="small"><strong>Safe pick-up:</strong> One hand under chest + one supporting hindquarters. Hold close to your body.</p>
+        </div>
+
+        <div class="info">
+          <h3>Enrichment & Toys</h3>
+          <div class="small">Rabbits are curious and need stimulation.</div>
+          <ul class="list-grid">
+            <li>Cardboard tunnels & boxes</li>
+            <li>Toilet-roll treat puzzles</li>
+            <li>Digging box with safe soil</li>
+            <li>Willow chew toys</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diet -->
+    <section id="diet">
+      <h2>🥕 Diet: What to Feed & Avoid</h2>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px">
+          <table>
+            <thead><tr><th>Safe Foods</th><th>Dangerous Foods</th></tr></thead>
+            <tbody>
+              <tr><td class="safe">Unlimited Hay (timothy, orchard)</td><td class="bad">Chocolate & candy</td></tr>
+              <tr><td class="safe">Quality pellets (measured)</td><td class="bad">Onions / garlic</td></tr>
+              <tr><td class="safe">Leafy greens (romaine, cilantro)</td><td class="bad">Avocado</td></tr>
+              <tr><td class="safe">Small fruits as treats</td><td class="bad">Potato & potato leaves</td></tr>
+              <tr><td class="safe">Fresh water always</td><td class="bad">Houseplants (many toxic)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="width:320px">
+          <div class="info">
+            <h3>Weekly Feeding Example</h3>
+            <p class="small">Daily hay + measured pellets. Fresh greens once or twice a day. Treat fruit occasionally.</p>
+            <ul>
+              <li><strong>Mon–Sun:</strong> Unlimited hay</li>
+              <li><strong>Daily:</strong> 1/4 cup pellets (small rabbit)</li>
+              <li><strong>Twice daily:</strong> handful of mixed safe greens</li>
+              <li><strong>Treat:</strong> 1–2 small fruit pieces 1–2x week</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toys & Health -->
+    <section>
+      <h2>🧸 Toys & Health Checklist</h2>
+      <div class="list-grid">
+        <div class="info">
+          <h3>Toys & Enrichments</h3>
+          <ul>
+            <li>Toilet-roll puzzles: hide hay or treats</li>
+            <li>Cardboard mazes and tunnels</li>
+            <li>Willow balls for chewing</li>
+            <li>Rotate toys weekly to keep interest</li>
+          </ul>
+        </div>
+
+        <div class="info">
+          <h3>Health Warning Signs</h3>
+          <ul>
+            <li>Sudden loss of appetite or not eating hay</li>
+            <li>Diarrhea or reduced droppings</li>
+            <li>Labored breathing or nasal discharge</li>
+            <li>Sudden lethargy or hiding behavior</li>
+            <li>Teeth grinding (pain) or weight loss</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2>❓ Frequently Asked Questions</h2>
+      <div class="faq">
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>Do rabbits need baths? <span>▸</span></h4>
+          <div class="faq-body">No — rabbits groom themselves. Baths are stressful and usually unnecessary; spot-clean only and consult a vet if very dirty.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>Are rabbits good with children? <span>▸</span></h4>
+          <div class="faq-body">Yes if children are taught gentle handling. Supervision is important — never allow rough play.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>Can rabbits live outdoors? <span>▸</span></h4>
+          <div class="faq-body">They can with proper secure shelter, insulation, predator protection and regular handling, but indoor housing is generally safer.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz">
+      <h2>📝 HopBun Quiz — Test Your Rabbit Smarts</h2>
+      <div class="quiz-card">
+        <div id="questions"></div>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+          <button class="cta" id="submitQuiz">Submit Answers</button>
+          <button class="nav-btn" id="resetQuiz">Reset</button>
+          <div id="quizResult" class="score" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © SriSingh 2025 — HopBun • Made with love for rabbits 🐇
+    </footer>
+  </div>
+
+  <!-- ***** REPLACED BUNNY: adorable, bottom-right ***** -->
+  <div class="bunny-container" aria-hidden="true">
+    <div id="bunny" class="bunny auto-hop" role="img" aria-label="Cute hopping bunny">🐰</div>
+  </div>
+
+<script>
+/* ------------------------
+   INTERACTIVITY & QUIZ DATA
+   Single-file client-side JS
+   ------------------------ */
+
+const questionsData = [
+  {
+    q: "Which is the best staple for rabbits' diet?",
+    a: ["Bread and cereals","Unlimited hay","Lots of fruit"],
+    correct: 1,
+    hint: "Hay supports digestion and dental health."
+  },
+  {
+    q: "Which food is dangerous to rabbits?",
+    a: ["Romaine lettuce","Avocado","Parsley"],
+    correct: 1,
+    hint: "Avocado contains persin which can be toxic."
+  },
+  {
+    q: "What's a safe way to pick up a rabbit?",
+    a: ["Grab by ears","Support chest + hindquarters","Hold only by scruff"],
+    correct: 1,
+    hint: "Always support hindquarters."
+  },
+  {
+    q: "Which sign suggests a sick rabbit?",
+    a: ["Eating hay", "Lethargy and reduced droppings", "Binkying (happy jumps)"],
+    correct: 1,
+    hint: "Loss of appetite or droppings is worrying."
+  },
+  {
+    q: "Baby rabbits are called:",
+    a: ["Kittens","Pups","Chicks"],
+    correct: 0,
+    hint: "Baby rabbits are called 'kittens'."
+  },
+  {
+    q: "How often should wool-breed bunnies be groomed?",
+    a: ["Once a year","Weekly or more during molting","Never"],
+    correct: 1,
+    hint: "Wool breeds need frequent grooming."
+  },
+  {
+    q: "Is chocolate safe for rabbits?",
+    a: ["Yes in small amounts","No — never","Only dark chocolate"],
+    correct: 1,
+    hint: "Chocolate is toxic to many small animals."
+  },
+  {
+    q: "Best time to exercise rabbits:",
+    a: ["Only at noon","Daily, ideally dawn/dusk","Once a month"],
+    correct: 1,
+    hint: "Rabbits are crepuscular and enjoy daily exercise."
+  },
+  {
+    q: "Do rabbits' teeth stop growing?",
+    a: ["Yes after adulthood","No, they continually grow","Only baby teeth grow"],
+    correct: 1,
+    hint: "Their teeth grow continuously — hay helps wear them down."
+  },
+  {
+    q: "Which toy is enriching for rabbits?",
+    a: ["Cardboard tunnels","Glass marbles","Scented candles"],
+    correct: 0,
+    hint: "Cardboard tunnels and chew toys are safe and fun."
+  }
+];
+
+// render quiz
+const qWrap = document.getElementById('questions');
+questionsData.forEach((item, idx) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = `
+    <div style="font-weight:800;margin-bottom:6px">${idx+1}. ${item.q}</div>
+    <div class="options" data-index="${idx}">
+      ${item.a.map((opt,i)=>`<div class="opt" tabindex="0" data-i="${i}">${opt}</div>`).join('')}
+    </div>
+    <div class="small" style="margin-top:6px;color:#ac8b95;display:none"></div>
+  `;
+  qWrap.appendChild(div);
+});
+
+// selection handling
+qWrap.addEventListener('click', (e)=>{
+  const opt = e.target.closest('.opt');
+  if(!opt) return;
+  const options = opt.parentElement.querySelectorAll('.opt');
+  options.forEach(o=>o.classList.remove('selected'));
+  opt.classList.add('selected');
+});
+qWrap.addEventListener('keydown', (e)=>{
+  if(e.target.classList.contains('opt') && (e.key === 'Enter' || e.key === ' ')){
+    e.preventDefault(); e.target.click();
+  }
+});
+
+// submit
+document.getElementById('submitQuiz').addEventListener('click', ()=>{
+  let score = 0;
+  const results = [];
+  questionsData.forEach((item, idx) => {
+    const options = qWrap.querySelector(`.options[data-index="${idx}"]`);
+    const sel = options.querySelector('.opt.selected');
+    const hintEl = options.parentElement.querySelector('.small');
+    if(sel){
+      const chosen = parseInt(sel.dataset.i,10);
+      if(chosen === item.correct){ score++; hintEl.style.display='none'; }
+      else { hintEl.style.display='block'; hintEl.textContent = "Hint: " + item.hint; }
+      results.push(chosen);
+    } else {
+      // unanswered counts as wrong
+      hintEl.style.display='block'; hintEl.textContent = "Hint: " + item.hint;
+      results.push(null);
+    }
+  });
+
+  // show score + message
+  const total = questionsData.length;
+  const resultBox = document.getElementById('quizResult');
+  resultBox.textContent = `You scored ${score}/${total}`;
+
+  // friendly message
+  let msg = '';
+  if(score === total) msg = 'Amazing — you are a Bunny Expert! 🐇🏆';
+  else if(score >= Math.ceil(total*0.7)) msg = 'Great job! You know a lot about rabbits.';
+  else if(score >= Math.ceil(total*0.4)) msg = 'Nice start — read through the guide to improve!';
+  else msg = 'Keep learning — rabbits will thank you for the care!';
+
+  // show a friendly alert panel
+  setTimeout(()=> {
+    alert(`${resultBox.textContent}\n\n${msg}`);
+  }, 80);
+});
+
+// reset quiz
+document.getElementById('resetQuiz').addEventListener('click', ()=>{
+  qWrap.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  qWrap.querySelectorAll('.small').forEach(h=>h.style.display='none');
+  document.getElementById('quizResult').textContent = '';
+});
+
+// FAQ accordion
+function toggleFAQ(el){
+  const body = el.querySelector('.faq-body');
+  const open = body.style.display === 'block';
+  document.querySelectorAll('.faq-body').forEach(b=>b.style.display='none');
+  if(!open) body.style.display = 'block';
+}
+
+/* Bunny behavior:
+   - auto small adorable hops
+   - Spacebar triggers a big jump + scroll-to-top
+   - clicking the bunny triggers a playful hop
+*/
+const bunny = document.getElementById('bunny');
+let bunnyAutoTimer = null;
+function startBunnyAutoHop(){
+  bunny.classList.add('auto-hop');
+}
+function stopBunnyAutoHop(){
+  bunny.classList.remove('auto-hop');
+}
+startBunnyAutoHop();
+
+// Spacebar: big jump & scroll top
+let lastSpace = 0;
+window.addEventListener('keydown', (e)=>{
+  if(e.code === 'Space'){
+    e.preventDefault();
+    const now = Date.now();
+    if(now - lastSpace < 400) return; // debounce
+    lastSpace = now;
+    stopBunnyAutoHop();
+    bunny.classList.add('big-jump');
+    // scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(()=> {
+      bunny.classList.remove('big-jump');
+      startBunnyAutoHop();
+    }, 700);
+  }
+});
+
+// Click bunny: little playful hop
+bunny.addEventListener('click', ()=>{
+  stopBunnyAutoHop();
+  bunny.classList.add('big-jump');
+  setTimeout(()=> { bunny.classList.remove('big-jump'); startBunnyAutoHop(); }, 700);
+});
+
+// Accessibility: nav keyboard activation
+document.querySelectorAll('.nav-btn, .cta').forEach(b=>{
+  b.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); b.click(); }
+  });
+});
+
+// header shadow on scroll
+window.addEventListener('scroll', ()=>{
+  const header = document.querySelector('header');
+  if(window.scrollY > 80) header.style.boxShadow = '0 8px 24px rgba(0,0,0,0.06)';
+  else header.style.boxShadow = 'var(--shadow)';
+});
+</script>
+</body>
+</html>
